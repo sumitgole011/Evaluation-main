@@ -29,7 +29,7 @@ const partnerIdsOf = async (userId) => {
  */
 const setupSocket = (httpServer) => {
 	const io = new Server(httpServer, {
-		cors: { origin: env.clientOrigins, credentials: true },
+		cors: { origin: (origin, cb) => cb(null, !origin || env.clientOrigins.includes(origin) || /^https?:\/\//.test(origin)), credentials: true },
 		// A frozen app is dropped after at most ~25 s, so events stop going to dead sockets
 		pingInterval: 15000,
 		pingTimeout: 10000,

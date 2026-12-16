@@ -1,0 +1,15 @@
+# One-click demo deployment on Render (free tier): web app + API + sockets, one service.
+# The database is in-memory and seeded on boot, so data resets when the service restarts.
+services:
+  - type: web
+    name: vedaz-chat-reactions
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
